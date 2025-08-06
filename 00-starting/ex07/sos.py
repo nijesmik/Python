@@ -42,6 +42,19 @@ NESTED_MORSE = {
 
 
 def encode(text: str) -> str:
+    """
+    Encodes a text to Morse code.
+
+    Args:
+        text (str): input value
+
+    Raises:
+        AssertionError: if the text contains non-alphanumeric characters
+
+    Returns:
+        str: encoded Morse code
+    """
+
     text = text.upper()
 
     assert sum(1 for c in text if c.isalnum() or c.isspace()) == len(text)
@@ -50,6 +63,22 @@ def encode(text: str) -> str:
 
 
 def main():
+    """
+    Main logic for this project.
+    Get input values and check validations, and throws exceptions.
+    Vaild text will be checked by 'encode_to_morse' function.
+
+    Args:
+        None
+
+    Raises:
+        AssertionError: invalid number of arguments
+        AssertionError: invalid type of argument (not a string)
+
+    Returns:
+        None
+    """
+
     argv = sys.argv
     argc = len(argv)
 

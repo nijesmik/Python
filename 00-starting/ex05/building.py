@@ -1,19 +1,36 @@
 import sys
 
 
-def readline(prompt: str) -> str:
-    print(prompt, end="\n")
-    return sys.stdin.readline()
-
-
 def main():
+    """
+    Main logic for this project.
+    Get input values and check validations, and throws exceptions.
+    Vaild text will be checked by 'analyze_text' function.
+
+    Args:
+        None
+
+    Raises:
+        AssertionError: invalid number of arguments
+        EOFError: eof (file ended) error will be passed
+        KeyboardInterrupt: interrupted by keyboard will be passed
+
+    Returns:
+        None
+    """
+
     argv = sys.argv
     argc = len(argv)
 
     try:
         assert argc <= 2, "more than one argument is provided"
 
-        text = argv[1] if argc == 2 else readline("What is the text to count?")
+        if argc == 2:
+            text = argv[1]
+        else:
+            print("What is the text to count?", end="\n")
+            text = sys.stdin.readline()
+
         characters = len(text)
         upper_letters = sum(1 for c in text if c.isupper())
         lower_letters = sum(1 for c in text if c.islower())
